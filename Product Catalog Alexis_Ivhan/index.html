@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Based Gadgets — Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">BG</div>
+      <div>
+        <h1>Based Gadgets</h1>
+        <p class="muted">Curated gadgets — clean, fast, and the standard</p>
+      </div>
+    </div>
+
+    <nav class="nav">
+  <button id="backToTop" class="btn-ghost">↑ Top</button>
+  <a href="index.html" class="nav-link">Home</a>
+  <a href="products.html" class="nav-link">Products</a>
+  <a href="about.html" class="nav-link">About</a>
+  <button id="themeToggle" class="btn-ghost" aria-label="Toggle light/dark">🌙</button>
+</nav>
+
+
+
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-left">
+        <h2>The Gold Standard of Tech</h2>
+        <p>Explore the latest iPhones, MacBooks, and accessories built for performance and style. Every product is handpicked for quality, so you can shop with confidence and stay in sync with Apple’s best.</p>
+        <p style="margin-top:12px;">
+          <a href="products.html" class="btn-primary">Browse Products</a>
+        </p>
+      </div>
+
+        <div class="hero-right">
+  <div class="video-wrap">
+    <video autoplay muted loop controls playsinline>
+      <source src="applevideo.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+</div>
+
+  </div>
+</section>
+
+<section class="featured card">
+  <h3>Featured Gadget Categories</h3>
+  <div class="featured-grid">
+    <div class="type-card">Smartphones</div>
+    <div class="type-card">Laptops</div>
+    <div class="type-card">Smartwatches</div>
+    <div class="type-card">Headphones</div>
+    <div class="type-card">Tablets</div>
+    <div class="type-card">Accessories</div>
+  </div>
+</section>
+
+<section class="card why-box">
+  <h3>Why Buy from Based Gadgets?</h3>
+  <p>Buying Apple gear should feel as smooth as using it. That’s why Based Gadgets keeps things simple — no fake listings, no confusing pages, just authentic Apple devices and trusted accessories curated for you.</p>
+</section>
+  </main>
+
+  
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© <span id="year"></span> GadgetBase — demo project</small>
+    </div>
+
+    <button id="backToTop" class="back-to-top" title="Back to top">↑</button>
+
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Populate featured on home from PRODUCTS array (script.js defines PRODUCTS)
+    (function populateFeatured(){
+      const featured = document.getElementById('featuredRow');
+      if (!window.PRODUCTS) return;
+      PRODUCTS.slice(0,4).forEach(p => {
+        const el = document.createElement('article');
+        el.className = 'product-mini';
+        el.innerHTML = `
+          <div class="mini-img"><img src="${p.img}" alt="${escapeHtml(p.name)}"></div>
+          <div class="mini-body">
+            <strong>${escapeHtml(p.name)}</strong>
+            <div class="muted" style="font-size:13px;">${escapeHtml(p.tagline)}</div>
+            <div style="margin-top:6px; font-weight:700;">$${p.price.toFixed(2)}</div>
+          </div>
+        `;
+        featured.appendChild(el);
+      });
+    })();
+  </script>
+</body>
+</html>

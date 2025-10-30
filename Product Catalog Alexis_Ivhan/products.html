@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Based Gadgets — Products</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">BG</div>
+      <div>
+        <h1>Based Gadgets</h1>
+        <p class="muted">Products</p>
+      </div>
+    </div>
+
+    <nav class="nav">
+  <button id="backToTop" class="btn-ghost">↑ Top</button>
+  <a href="index.html" class="nav-link">Home</a>
+  <a href="products.html" class="nav-link">Products</a>
+  <a href="about.html" class="nav-link">About</a>
+  <button id="themeToggle" class="btn-ghost" aria-label="Toggle light/dark">🌙</button>
+</nav>
+
+  </header>
+
+  <main class="container">
+    <section class="controls card">
+      <div class="controls-row">
+        <div class="search">
+          <input id="searchInput" placeholder="Search gadgets (name, category) …" aria-label="Search"/>
+        </div>
+        <div class="filters">
+          <button class="chip active" data-cat="all">All</button>
+          <button class="chip" data-cat="phones">Phones</button>
+          <button class="chip" data-cat="laptops">Laptops</button>
+          <button class="chip" data-cat="audio">Audio</button>
+          <button class="chip" data-cat="watches">Watches</button>
+          <button class="chip" data-cat="gaming">Gaming</button>
+        </div>
+        <div>
+          <a href="#favorites" id="viewFavorites" class="btn-ghost">View Favorites</a>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="card">
+      <div id="productsGrid" class="grid"></div>
+    </section>
+
+
+    <section id="favoritesSection" class="card" style="display:none;">
+      <h3>Your Favorites</h3>
+      <div id="favoritesGrid" class="grid"></div>
+    </section>
+  </main>
+
+
+  <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button id="modalClose" class="modal-close" aria-label="Close">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <button id="backToTop" class="back-to-top" title="Back to top">↑</button>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© <span id="yearFooter"></span> GadgetBase — demo</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+
+    (function initProducts(){
+      if (typeof initCatalog === 'function') initCatalog();
+
+      if (location.hash === '#favorites') {
+        showFavoritesSection();
+      }
+ 
+      window.addEventListener('hashchange', () => {
+        if (location.hash === '#favorites') showFavoritesSection();
+        else hideFavoritesSection();
+      });
+    })();
+  </script>
+</body>
+</html>
